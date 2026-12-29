@@ -50,7 +50,7 @@
   <div class="card">
     <form class="form" name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company_website">
       <input type="hidden" name="form-name" value="contact">
-      <p class="hidden"><label>Leave this empty <input name="company_website"></label></p>
+      <p class="hidden"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
       <div class="row">
         <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
         <div><label for="business">Business name</label><input id="business" name="business" autocomplete="organization"></div>
@@ -61,7 +61,7 @@
       </div>
       <div class="row">
         <div><label for="trade">Your trade</label><select id="trade" name="trade"><option value="">Choose one</option><option>Cleaning</option><option>Plumbing</option><option>Lawn Care & Landscaping</option><option>Handyman</option><option>Pressure Washing</option><option>Pool Service</option><option>HVAC</option><option>Pest Control</option><option>Other</option></select></div>
-        <div><label for="size">Team size</label><select id="size" name="team_size"><option value="">Choose one</option><option>Just me</option><option>2–3</option><option>4–10</option><option>11–25</option><option>25+</option></select></div>
+        <div><label for="size">Team size</label><select id="size" name="team_size"><option value="">Choose one</option><option>Just me</option><option>2–3</option><option>4–10</option><option>11–25</option><option>26+</option></select></div>
       </div>
       <div><label for="message">How can we help?</label><textarea id="message" name="message" required></textarea></div>
       <button class="btn btn-primary" type="submit">Send message</button>
@@ -90,7 +90,7 @@
         <p>The simple way to run a home-service business. Scheduling, crews, clients and payments in one app.</p>
       </div>
       <div><h4>Product</h4><ul><li><a href="/features">Features</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/industries">Industries</a></li><li><a href="/signup">Start free trial</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/contact">Contact</a></li><li><a href="/contact">Book a demo</a></li><li><a href="/login">Sign in</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/contact">Contact</a></li><li><a href="/contact">Book a demo</a></li><li><a href="/login" data-signin>Sign in</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li></ul></div>
     </div>
     <div class="footer-bottom"><span>&copy; <span data-year>2026</span> ScrubHub. All rights reserved.</span><span>Made in St. Petersburg, Florida</span></div>

@@ -19,7 +19,8 @@ public/
     ├── terms.html      → /terms    (DRAFT)
     ├── privacy.html    → /privacy  (DRAFT)
     ├── site.css        ← all the styling
-    ├── site.js         ← menu, price toggle, logged-in redirect
+    ├── site.js         ← menu, price toggle
+    ├── app-redirect.js ← sends logged-in users, app users and email links to the app
     └── pricing-config.js ← YOUR PRICES: edit them here
 ```
 
@@ -49,10 +50,11 @@ In Netlify: **Site configuration → Forms → Enable form detection**, then dep
 ## Step 3: Check it
 - Open `proscrubhub.com` while logged out. You should see the new home page.
 - `proscrubhub.com/login` should look exactly the same as before.
-- Log in, then go back to `proscrubhub.com`. You should be taken straight into the app. The installed phone app works the same way, so employees and clients won't land on the sales page.
+- Log in, then go back to `proscrubhub.com`. You should be taken straight into the app. The installed phone app works the same way, so employees and clients won't land on the sales page. To see the home page while logged in, open `proscrubhub.com/?site=1`.
+- Request a password reset and click the link in the email. It should open the app's reset screen, not the sales page.
 
 ## Before you promote it
-- [ ] **Prices:** edit `site/pricing-config.js`, and the `"price"` numbers in the JSON-LD block near the top of `index.html` and `pricing.html`.
+- [ ] **Prices:** edit `site/pricing-config.js`, then follow the note at the top of that file: the same prices also appear in `index.html` and `pricing.html`.
 - [ ] **Charging for plans isn't connected yet.** The "Start free trial" buttons go to your current free `/signup` page (they add `?plan=pro&billing=monthly` so you can use it later). Taking subscription payments and enforcing team-member limits needs to be built in the app with Stripe Billing.
 - [ ] **Email:** the site lists `hello@proscrubhub.com`. Set up that mailbox or forwarding (your domain is on Squarespace), or find and replace it with an email you already use.
 - [ ] **Founder quote:** on the home page (search for "I built ScrubHub"). Make sure it sounds like you.

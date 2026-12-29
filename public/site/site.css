@@ -2,8 +2,8 @@
 :root{
   --brand:#0E9F8E;--brand-hover:#0C8C7D;--brand-dark:#0A6F64;--brand-soft:#E2F4F1;--brand-softer:#F0F9F8;--brand-ring:#9FD9D1;
   --bg:#F5F7F6;--surface:#FFFFFF;--surface-2:#F9FAFA;--border:#E4E8E7;--border-strong:#CFD6D4;
-  --text:#0F1A17;--text-2:#4A5652;--text-3:#6B7773;
-  --blue:#1E6FD9;--blue-soft:#E7F0FC;--amber:#B7791F;--amber-soft:#FDF3E1;--green:#1F8A4C;--green-soft:#E4F5EA;
+  --text:#0F1A17;--text-2:#4A5652;--text-3:#5F6B67;
+  --blue:#1A62C0;--blue-soft:#E7F0FC;--amber:#8F5B12;--amber-soft:#FDF3E1;--green:#1A7440;--green-soft:#E4F5EA;
   --radius-sm:10px;--radius:14px;--radius-lg:20px;
   --shadow-sm:0 1px 2px rgba(15,26,23,.05);
   --shadow:0 1px 2px rgba(15,26,23,.04),0 4px 16px rgba(15,26,23,.06);
@@ -66,8 +66,8 @@ p{margin:0 0 1em}
   .mobile-menu.open{display:block;border-top:1px solid var(--border);background:var(--surface);padding:12px 20px 20px}
   .mobile-menu a{display:block;padding:12px 4px;font-weight:600;color:var(--text);border-bottom:1px solid var(--border)}
   .mobile-menu .btn-row{margin-top:16px}
-  .mobile-menu .btn{flex:1;color:inherit}
-  .mobile-menu .btn-primary{color:#fff}
+  .mobile-menu .btn{display:inline-flex;flex:1;padding:0 12px;border:1px solid var(--border-strong);color:inherit}
+  .mobile-menu .btn-primary{color:#fff;border-color:transparent}
 }
 
 /* Sections */
@@ -181,12 +181,13 @@ section{padding:84px 0}
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface)}
 table.compare{width:100%;border-collapse:collapse;min-width:620px}
 .compare th,.compare td{padding:14px 18px;text-align:center;border-bottom:1px solid var(--border);font-size:.95rem}
-.compare th:first-child,.compare td:first-child{text-align:left}
+.compare th:first-child{text-align:left}
 .compare thead th{background:var(--surface-2);font-weight:800}
-.compare tbody tr:last-child td{border-bottom:0}
-.compare .yes{color:var(--brand);font-weight:800}
-.compare .no{color:var(--border-strong)}
-.compare .group td{background:var(--brand-softer);font-weight:800;color:var(--brand-dark);text-align:left;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.compare tbody tr:last-child > *{border-bottom:0}
+.compare .yes{color:var(--brand-dark);font-weight:800}
+.compare .no{color:var(--text-3)}
+.compare tbody th{font-weight:400}
+.compare .group th{background:var(--brand-softer);font-weight:800;color:var(--brand-dark);text-align:left;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
 
 /* FAQ */
 .faq{max-width:780px;margin:0 auto}
