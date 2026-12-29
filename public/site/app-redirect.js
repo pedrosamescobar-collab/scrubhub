@@ -4,8 +4,8 @@
 (function () {
   if (/[?&]site=1(&|$)/.test(location.search)) return;
 
-  // Supabase email links (confirm account, reset password, magic link) can land
-  // on the home page. Hand them to the app with everything after the "/" intact.
+  // Supabase sends email links here if the page they ask for isn't in its
+  // allowed Redirect URLs. Hand them to the app with their tokens intact.
   function isAuthLink() {
     var parts = location.search.slice(1) + '&' + location.hash.slice(1);
     return /(^|&)(access_token|token_hash|error_code|error_description)=/.test(parts) ||
@@ -27,6 +27,9 @@
     } catch (e) { return false; }
   }
 
-  if (isAuthLink()) location.replace('/login' + location.search + location.hash);
+  if (isAuthLink()) {
+    var page = /[?&#]type=recovery(&|#|$)/.test(location.search + location.hash) ? '/reset-password' : '/login';
+    location.replace(page + location.search + location.hash);
+  }
   else if (hasSession() || isInstalledApp()) location.replace('/login');
 })();
